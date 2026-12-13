@@ -29,7 +29,7 @@ function out_(o) {
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.store === 'trips') return out_({ trips: readTrips_() });
-  if (e && e.parameter && e.parameter.store === 'ym') return out_({ ym: readYm_() });
+  if (e && e.parameter && e.parameter.store === 'ym') return out_({ ym: readYm_(e.parameter.full === '1') });
   return out_(read_());
 }
 
@@ -162,12 +162,14 @@ function ymEncode_(col, id, d) {
   }));
 }
 
-function readYm_() {
+function readYm_(full) {
   var out = {};
   ['species', 'trips'].forEach(function (col) {
     out[col] = ymRows_(col).vals.filter(function (r) { return r[0]; }).map(function (r) { return ymDecode_(col, r); });
   });
-  out.catchCount = ymRows_('catches').vals.filter(function (r) { return r[0]; }).length;
+  var cv = ymRows_('catches').vals.filter(function (r) { return r[0]; });
+  out.catchCount = cv.length;
+  if (full) out.catches = cv.map(function (r) { return ymDecode_('catches', r); }); // 동기화용 전체 목록
   return out;
 }
 
