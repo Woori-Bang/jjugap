@@ -3,7 +3,7 @@
 # 참고: 편집 기능이 켜져 있으면 사이트는 공유 저장소(구글 시트)의 내용을 보여 줘요.
 #       새로 올린 원본 내용을 사이트에 반영하려면 사이트의 [✏️ 편집 > 원본 가계부로 되돌리기]를 누르세요.
 param(
-    [string]$Source = "G:\내 드라이브\CLAUDE - 방울 구글 드라이브\쭈갑 가계부\쭈갑_장비_가계부_파일.html"
+    [string]$Source = "C:\Users\이영민\Documents\방울\CLAUD\쭈갑 가계부\쭈갑_장비_가계부_파일.html"
 )
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
